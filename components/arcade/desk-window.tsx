@@ -16,6 +16,9 @@ const PATH = [
   [252, 112],
   [300, 8],
 ]
+// Waits for the room fade in desk.css (750ms delay + 900ms) before the cat jumps in.
+const CAT_JUMP_DELAY_MS = 1650
+
 const PRINTS: { x: number; y: number; angle: number }[] = []
 let side = 1,
   carry = 20
@@ -190,7 +193,10 @@ export function DeskWindow({
       lastTime = now
       const day = isDay()
       const changed = prepareSky(day)
-      if (!arrived && (reduced.matches || !day || elapsed >= 1150)) {
+      if (
+        !arrived &&
+        (reduced.matches || !day || elapsed >= CAT_JUMP_DELAY_MS)
+      ) {
         if (reduced.matches || !day) tabby.settle(day, 100)
         else tabby.jumpIn(elapsed, day, 100)
         arrived = true

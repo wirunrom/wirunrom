@@ -372,6 +372,10 @@ html.arcade-dark:not(.arcade-light-shifting) .reference-desk .screen-light { dis
 .reference-desk .desk-room div { position: absolute; }
 .reference-desk .desk-room .pl > .face { overflow: visible; border: 0; background: transparent !important; box-shadow: none; }
 .reference-desk .desk-room > .pl:first-child > .face { background: radial-gradient(closest-side, var(--paper-2) 55%, transparent) !important; }
+/* The room fades in late in the 1.6s look-up flight. Only flat leaf faces animate opacity; 3D ancestors stay opaque. */
+.reference-desk .desk-room :is(.pl > .face, .bx > div) { animation: desk-room-reveal 900ms cubic-bezier(.33,0,.2,1) 750ms both; }
+@keyframes desk-room-reveal { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .reference-desk .desk-room :is(.pl > .face, .bx > div) { animation: none; } }
 .reference-desk .window-frame { box-sizing: content-box; border: 9px solid var(--ink); outline: 1.5px solid var(--ink); outline-offset: 7px; background: #0c0c0e; }
 .reference-desk .window-frame canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
 .reference-desk .window-mullion { position: absolute; top: 0; bottom: 0; width: 9px; margin-left: -4.5px; background: var(--ink); pointer-events: none; }

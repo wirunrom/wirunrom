@@ -18,6 +18,8 @@ import {
 } from "@/lib/arcade/desk-camera"
 import { useDeskPinch } from "./use-desk-pinch"
 
+const WINDOW_FLIGHT_SECONDS = 1.6
+
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 
 /** Owns camera motion and its resources; selection stays synchronous in the desk. */
@@ -93,7 +95,7 @@ export function useDeskCamera(current: RefObject<number | null>) {
       bounds
     )
   }
-  function fly(to: Camera) {
+  function fly(to: Camera, duration = 0.65, ease = "power2.inOut") {
     pinch.reset()
     travelling.current = true
     if (host.current) host.current.dataset.cameraMoving = "true"
@@ -104,8 +106,8 @@ export function useDeskCamera(current: RefObject<number | null>) {
         ...to,
         duration: matchMedia("(prefers-reduced-motion: reduce)").matches
           ? 0
-          : 0.65,
-        ease: "power2.inOut",
+          : duration,
+        ease,
         overwrite: true,
         onUpdate: apply,
         onComplete: () => {
@@ -248,7 +250,11 @@ export function useDeskCamera(current: RefObject<number | null>) {
     world,
     reveal,
     veil,
-    focus: (index: number) => fly(destination(index)),
+    // The window is a slow look up from the desk, not a snap like projects.
+    focus: (index: number) =>
+      index === -2
+        ? fly(destination(index), WINDOW_FLIGHT_SECONDS, "power3.inOut")
+        : fly(destination(index)),
     reset,
     finishEntrance,
     sceneHandlers: {
